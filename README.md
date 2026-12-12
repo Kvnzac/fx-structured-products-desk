@@ -158,13 +158,9 @@ purposes rather than production trading.
 - [x] Payoff and P&L analysis
 - [x] Put-call parity validation
 - [x] Analytical and numerical Greeks
-- [ ] FX volatility smile and delta-to-strike conversion
-- [ ] Implied volatility surface
-- [ ] SABR model and calibration
-- [ ] Vanna and Volga sensitivities
-- [ ] Monte Carlo simulation
-- [ ] Barrier options and structured products
-- [ ] Portfolio and trade blotter
-- [ ] Portfolio risk aggregation
-- [ ] Scenario and stress testing
-- [ ] Reporting and data export
+
+**More to come...**
+
+The project is under active development, with additional
+quantitative models and financial analytics to be introduced
+progressively.
