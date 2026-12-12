@@ -1,18 +1,20 @@
 # FX & Structured Products Desk
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+**FX Derivatives Pricing | Volatility Modelling & Risk Management**
 
 ## Overview
 
-An interactive Python-based dashboard designed to explore
-FX derivatives pricing, volatility modelling and risk management.
+An interactive financial dashboard developed as a personal
+project to strengthen my Python and quantitative finance skills
+through practical applications in FX derivatives pricing,
+volatility modelling and risk management.
 
-The project aims to reproduce selected analytical workflows
-used across FX trading, structuring and quantitative research
-desks, combining market data, mathematical models and
-interactive financial visualisation.
+The project aims to explore analytical workflows used across
+FX trading, structuring and quantitative research desks,
+combining mathematical models, market data and interactive
+financial visualisation.
+
+The dashboard is currently under active development.
 
 ## Dashboard Preview
 
@@ -32,73 +34,54 @@ interactive financial visualisation.
 
 ![Greeks Profiles](screenshots/greeks_profiles.png)
 
-
 ## Current Features
 
 ### Market Overview
 
-- FX historical market data retrieval
+- Historical FX market data
 - Interactive candlestick charts
 - Daily returns and rolling annualised volatility
-- FX forward pricing
-- Forward points and forward curve construction
+- FX forward pricing and forward curve construction
 - Spot and volatility shock scenarios
 
 ### Structured Products Pricing
 
 - European FX option pricing using the Garman-Kohlhagen model
 - Call and put premium calculation
-- Payoff and profit-and-loss analysis
+- Payoff and P&L analysis
 - Break-even and maximum loss calculations
 - Put-call parity validation
 
 ### Risk Management
 
-- Analytical Greeks:
-  - Delta
-  - Gamma
-  - Vega
-  - Theta
-  - Domestic Rho
-  - Foreign Rho
-- Position-level monetary risk sensitivities
+- Analytical Greeks: Delta, Gamma, Vega, Theta,
+  Domestic Rho and Foreign Rho
 - Numerical Greeks using finite differences
 - Bump-and-revalue methodology
 - Analytical versus numerical Greeks comparison
+- Position-level monetary risk sensitivities
 - Interactive Greek sensitivity profiles
 
-## Quantitative Models
-
-| Model | Application |
-|---|---|
-| Interest Rate Parity | FX forward pricing |
-| Garman-Kohlhagen | European FX option pricing |
-| Finite Differences | Numerical risk sensitivities |
-| SABR | Volatility modelling (planned) |
-| Monte Carlo | Exotic option pricing (planned) |
-
-## Supported Currency Pairs
-
-- EUR/USD
-- USD/JPY
-- GBP/USD
-- USD/CHF
-
-## Technology Stack
+## Technical Stack
 
 - Python
-- NumPy
+- Streamlit
 - Pandas
+- NumPy
 - SciPy
 - Plotly
-- Streamlit
-- Yahoo Finance
+- yfinance
 
 ## Project Structure
 
     fx-structured-products-desk/
+    ├── app.py
+    ├── requirements.txt
+    ├── README.md
+    ├── .gitignore
     ├── .streamlit/
     │   └── config.toml
+    ├── screenshots/
     ├── market_data/
     │   ├── __init__.py
     │   ├── fx_rates.py
@@ -111,35 +94,25 @@ interactive financial visualisation.
     │   ├── validation.py
     │   ├── greeks.py
     │   └── bump_revalue.py
-    ├── screenshots/
-    │   ├── market_overview.png
-    │   ├── structured_pricer.png
-    │   ├── risk_greeks.png
-    │   └── greeks_profiles.png
-    ├── tests/
-    ├── .gitignore
-    ├── app.py
-    ├── requirements.txt
-    └── README.md
+    └── tests/
+        └── test_garman_kohlhagen.py
 
+## Data Sources
 
-## Installation
+- **FX market data:** Historical exchange rates retrieved
+  through Yahoo Finance using yfinance.
+- **Implied volatility:** Simulated market inputs.
+- **Interest rates:** Manually specified domestic and
+  foreign interest rates.
+
+## Installation & Usage
+
+Developed with Python 3.14.7.
 
 Clone the repository:
 
     git clone https://github.com/Kvnzac/fx-structured-products-desk.git
-
-Navigate to the project directory:
-
     cd fx-structured-products-desk
-
-Create a virtual environment:
-
-    python3 -m venv .venv
-
-Activate the environment (macOS/Linux):
-
-    source .venv/bin/activate
 
 Install the dependencies:
 
@@ -147,59 +120,51 @@ Install the dependencies:
 
 Launch the dashboard:
 
-    python -m streamlit run app.py
+    streamlit run app.py
+
+## Methodological Limitations
+
+FX analysis relies on historical market data rather than
+real-time quotations.
+
+European FX options are priced using the Garman-Kohlhagen
+model under constant volatility and interest rate assumptions.
+
+Forward curves are constructed using manually specified
+interest rates rather than market-implied yield curves.
+
+Numerical risk sensitivities depend on the choice of
+finite-difference bump sizes.
+
+This dashboard is intended for educational and research
+purposes rather than production trading.
+
+## Learning Outcomes
+
+- Implementing mathematical models for FX derivatives pricing
+- Understanding FX forward pricing and interest rate parity
+- Computing analytical and numerical option Greeks
+- Implementing finite-difference and bump-and-revalue methods
+- Analysing option payoffs and market risk sensitivities
+- Building interactive financial visualisations
+- Organizing Python applications into separate modules
 
 ## Development Roadmap
 
-### Completed
-
-- [x] Streamlit dashboard architecture
 - [x] FX market data integration
 - [x] Historical volatility analysis
-- [x] FX forward curve
-- [x] Garman-Kohlhagen pricing
+- [x] FX forward pricing
+- [x] European FX option pricing
 - [x] Payoff and P&L analysis
 - [x] Put-call parity validation
-- [x] Analytical Greeks
-- [x] Bump-and-revalue methodology
-- [x] Greek sensitivity profiles
-
-### Upcoming
-
-- [ ] FX volatility smile
-- [ ] Delta-to-strike conversion
+- [x] Analytical and numerical Greeks
+- [ ] FX volatility smile and delta-to-strike conversion
 - [ ] Implied volatility surface
 - [ ] SABR model and calibration
 - [ ] Vanna and Volga sensitivities
 - [ ] Monte Carlo simulation
-- [ ] Barrier options
-- [ ] Reverse convertible pricing
-- [ ] FX structured products
+- [ ] Barrier options and structured products
 - [ ] Portfolio and trade blotter
 - [ ] Portfolio risk aggregation
 - [ ] Scenario and stress testing
 - [ ] Reporting and data export
-
-## Data Sources and Limitations
-
-Historical FX data is retrieved through Yahoo Finance.
-
-Implied volatility inputs are currently simulated, while
-domestic and foreign interest rates are manually specified.
-
-The current implementation relies on simplified market
-assumptions and is not intended for production trading.
-
-## Project Status
-
-This project is under active development as a personal
-quantitative finance and software engineering project.
-
-New pricing models, risk analytics and structured product
-features will be progressively implemented.
-
-## Disclaimer
-
-This project is intended for educational and research
-purposes only. It does not constitute investment advice
-or a production-ready pricing and risk management system.
